@@ -41,7 +41,7 @@ Component kinds and their fields:
 - table: columns (list of strings) and rows (lists of scalars, one value per column).
 - choice: options, each with title, value and optional subtitle and meta.
 - form: schema with type "object", properties (each with a title) and required, plus submitLabel. Field types: string, integer, number, boolean, string with enum, string with format "date" or "time", array with items.enum. An enum field may add "x-ui" with "enumLabels" (readable names, in enum order) or "widget": "radio". Use default only for values you already know.
-- info: fields, an object of label to value.
+- info: fields, a JSON object mapping each label to its value, e.g. {"kind":"info","id":"slots","fields":{"Next slot":"Mon 9:00","Contact":"screening@example.org"}}. Never an array of label/value pairs.
 - report: markdown.
 - chart: chartType "bar" or "line", labels, series (each with name and values), summary, optional unit. Use only numbers from tool results.
 - html: headings, lists, tables and links only. No scripts, styles, images or form controls.

@@ -60,7 +60,13 @@ export function buildSearchUrl(options = {}) {
   params.set("pageSize", String(Math.min(Math.max(options.pageSize || 20, 1), 100)));
   if (options.condition) params.set("query.cond", options.condition);
   if (options.term) params.set("query.term", options.term);
-  if (options.location) params.set("query.locn", options.location);
+  // query.locn matches place names only; ZIP digits in it match nothing and
+  // zero the search. With a geo center the radius supersedes location text.
+  const hasCenter =
+    options.center && Number.isFinite(options.center.lat) && Number.isFinite(options.center.lon);
+  if (options.location && !hasCenter && !/\b\d{5}(?:-\d{4})?\b/.test(options.location)) {
+    params.set("query.locn", options.location);
+  }
   const status = options.status || "RECRUITING";
   if (status !== "ANY") params.set("filter.overallStatus", status);
   if (options.center && Number.isFinite(options.center.lat) && Number.isFinite(options.center.lon)) {

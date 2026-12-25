@@ -136,7 +136,17 @@ class TrialBridgePage {
     }
     let center = null;
     let centerLabel = "";
-    const zip = String(args.zip || "").trim();
+    let location = String(args.location || "").trim();
+    let zip = String(args.zip || "").trim();
+    // ClinicalTrials.gov query.locn matches place names only: a ZIP code in
+    // the location text (e.g. "10001" or "New York, NY 10001") matches
+    // nothing and zeroes the whole search, even with a valid geo filter.
+    // Agents often put the ZIP in both fields, so normalize deterministically:
+    // lift a ZIP out of location when zip is empty, and let the radius
+    // search supersede location text whenever a ZIP is present.
+    const zipInLocation = location.match(/\b(\d{5})(?:-\d{4})?\b/);
+    if (!zip && zipInLocation) zip = zipInLocation[1];
+    if (zip) location = "";
     if (zip) {
       if (!/^\d{5}$/.test(zip)) return { ok: false, reason: "ZIP code must be 5 digits." };
       try {
@@ -147,17 +157,37 @@ class TrialBridgePage {
       if (!center) return { ok: false, reason: `Could not locate ZIP code ${zip}.` };
       centerLabel = center.label;
     }
+    const requestedRadius = Number(args.radiusMiles) || 50;
+    const baseQuery = {
+      condition,
+      term,
+      status: args.status || "RECRUITING",
+      location,
+      pageSize: Math.min(Math.max(Number(args.pageSize) || 12, 1), 30),
+    };
     let result;
+    let effectiveRadius = center ? requestedRadius : null;
+    let widened = "";
     try {
-      result = await searchTrials({
-        condition,
-        term,
-        status: args.status || "RECRUITING",
-        location: String(args.location || "").trim(),
-        center,
-        radiusMiles: Number(args.radiusMiles) || 50,
-        pageSize: Math.min(Math.max(Number(args.pageSize) || 12, 1), 30),
-      });
+      result = await searchTrials({ ...baseQuery, center, radiusMiles: requestedRadius });
+      // A radius search can legitimately match nothing (tiny radius, sparse
+      // geo points). Widen deterministically instead of reporting a bare
+      // zero, and say so in the result so nobody mistakes widened results
+      // for matches inside the requested radius.
+      if (center && !result.totalCount && requestedRadius < 200) {
+        effectiveRadius = 200;
+        result = await searchTrials({ ...baseQuery, center, radiusMiles: effectiveRadius });
+        if (result.totalCount) {
+          widened = `No matches within ${requestedRadius} miles of ${centerLabel}; widened to ${effectiveRadius} miles.`;
+        }
+      }
+      if (center && !result.totalCount) {
+        effectiveRadius = 1000;
+        result = await searchTrials({ ...baseQuery, center, radiusMiles: effectiveRadius });
+        if (result.totalCount) {
+          widened = `No matches within 200 miles of ${centerLabel}; widened to ${effectiveRadius} miles.`;
+        }
+      }
     } catch (error) {
       return { ok: false, reason: `Live search failed: ${error.message}. Check your connection and try again.` };
     }
@@ -165,10 +195,12 @@ class TrialBridgePage {
     this.lastSearch = {
       condition,
       term,
-      location: String(args.location || "").trim(),
+      location,
       zip,
       centerLabel,
-      radiusMiles: center ? Number(args.radiusMiles) || 50 : null,
+      radiusMiles: effectiveRadius,
+      requestedRadiusMiles: center ? requestedRadius : null,
+      widened,
       status: args.status || "RECRUITING",
       totalCount: result.totalCount,
       returned: result.trials.length,
