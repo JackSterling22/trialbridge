@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "trialbridge",
+        "trialbridge_assistant"
+      ],
+      "front_man": "trialbridge_assistant",
+      "network": "trialbridge",
+      "url": "trialbridge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

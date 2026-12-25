@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrialBridge — find a clinical trial you can actually contact</title>
+<meta name="description" content="Search live recruiting studies on ClinicalTrials.gov, pre-screen hard criteria with deterministic code, and build a contactable shortlist. Information screening only, not medical advice.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <p class="brand">TrialBridge</p>
+  <nav aria-label="Page">
+    <a href="#search">Search</a>
+    <a href="#shortlist-section">Shortlist</a>
+    <a href="#assistant">Ask the assistant</a>
+    <a id="partner-link" href="https://jacksterling.go.altare.global/trial-site-desk/">Sample partner trial-site desk</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="hero-heading">Find a clinical trial you can actually contact</h1>
+    <p id="hero-intro">Search live recruiting studies on ClinicalTrials.gov, pre-screen the hard criteria with code (not a model's guess), and build a shortlist with contacts, an outreach draft, and questions for your doctor.</p>
+    <div class="persona-switch" role="group" aria-label="Who are you searching for?">
+      <span>I am searching as:</span>
+      <button type="button" data-persona="patient" aria-pressed="true">Patient</button>
+      <button type="button" data-persona="caregiver" aria-pressed="false">Caregiver</button>
+    </div>
+    <p class="disclaimer" role="note">
+      <strong>Important:</strong> TrialBridge does information screening only. It does not determine
+      eligibility and is not medical advice. Pre-screen marks come from deterministic code reading the
+      public registry; only the study team can confirm eligibility. Always check the official record on
+      <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> and talk to your own doctor.
+    </p>
+  </section>
+
+  <section id="search" aria-labelledby="search-heading">
+    <h2 id="search-heading">Search live recruiting studies</h2>
+    <p>No account and no AI key needed for this workbench. Data comes live from the public
+       ClinicalTrials.gov API in your browser; nothing you type here is sent to us.</p>
+    <form id="search-form">
+      <label>Condition
+        <input name="condition" type="text" placeholder="e.g. breast cancer" autocomplete="off">
+      </label>
+      <label>Keyword (optional)
+        <input name="term" type="text" placeholder="e.g. immunotherapy" autocomplete="off">
+      </label>
+      <label>City or state (optional)
+        <input name="location" type="text" placeholder="e.g. New York" autocomplete="off">
+      </label>
+      <label>ZIP code (for radius)
+        <input name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" placeholder="10001">
+      </label>
+      <label>Radius (miles)
+        <input name="radiusMiles" type="number" min="1" max="1000" value="50">
+      </label>
+      <label>Status
+        <select name="status">
+          <option value="RECRUITING" selected>Recruiting</option>
+          <option value="NOT_YET_RECRUITING">Not yet recruiting</option>
+          <option value="ACTIVE_NOT_RECRUITING">Active, not recruiting</option>
+          <option value="ANY">Any status</option>
+        </select>
+      </label>
+      <label>Age for pre-screen (optional)
+        <input name="age" type="number" min="0" max="130" placeholder="e.g. 54">
+      </label>
+      <label>Sex for pre-screen (optional)
+        <select name="sex">
+          <option value="">Not given</option>
+          <option value="FEMALE">Female</option>
+          <option value="MALE">Male</option>
+        </select>
+      </label>
+      <button type="submit" class="primary">Search ClinicalTrials.gov</button>
+      <p id="search-status" role="status"></p>
+    </form>
+    <p id="results-meta"></p>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section id="shortlist-section" aria-labelledby="shortlist-title">
+    <h2 id="shortlist-title">My shortlist</h2>
+    <div id="shortlist" class="results"></div>
+  </section>
+
+  <section class="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How TrialBridge works</h2>
+    <ol>
+      <li><strong>Live data, code decides.</strong> Searches and age/sex pre-screening run as deterministic code over the public ClinicalTrials.gov registry. Anything the registry cannot settle is marked “needs confirmation”, never guessed.</li>
+      <li><strong>You stay in control.</strong> TrialBridge drafts an outreach email and a doctor-discussion checklist, but never sends anything and never enrolls you.</li>
+      <li><strong>Open agent network.</strong> The assistant below runs in your browser with your own AI key. With your consent it can ask our sample partner trial-site desk about slots, contacts, and materials — another agentic website, on its own origin.</li>
+    </ol>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask TrialBridge</h2>
+    <p>The assistant can search live studies, pre-screen hard criteria, manage your shortlist, draft outreach text, and — only after you agree on a consent card — ask the sample partner trial-site desk about slots and materials. It cannot determine eligibility or give medical advice.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>TrialBridge is an open agentic website built for the Open Agentic Web Challenge.
+     Study data: <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> (U.S. National Library of Medicine), retrieved live.
+     The partner trial-site desk is a labelled sample with sample slots; it is not a real clinic.</p>
+  <p class="disclaimer">Information screening only — not eligibility determination, not medical advice.</p>
+</footer>
+</body>
+</html>

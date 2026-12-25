@@ -1,0 +1,93 @@
+:root {
+  --ink: #14213d;
+  --muted: #4a5568;
+  --brand: #0b5cad;
+  --brand-dark: #084a8a;
+  --accent: #0e7c66;
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --border: #d7e0ea;
+  --warn-bg: #fff8e6;
+  --warn-border: #e3b505;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+}
+.site-header {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 1.35rem; font-weight: 800; color: var(--brand-dark); margin: 0; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.site-header a { color: var(--brand); text-decoration: none; font-weight: 600; }
+.site-header a:hover { text-decoration: underline; }
+main { max-width: 1020px; margin: 0 auto; padding: 24px 20px 48px; }
+.hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 12px 0; }
+.hero p { max-width: 72ch; color: var(--muted); font-size: 1.05rem; }
+.persona-switch { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0; }
+.persona-switch button {
+  padding: 8px 18px; border-radius: 999px; border: 2px solid var(--brand);
+  background: var(--card); color: var(--brand-dark); font-weight: 700; cursor: pointer;
+}
+.persona-switch button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.disclaimer {
+  background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px;
+  padding: 12px 16px; color: #5c4a00 !important; font-size: 0.98rem !important;
+}
+section { margin-top: 40px; }
+#search-form {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+}
+#search-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+#search-form input, #search-form select {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit;
+}
+button.primary {
+  align-self: end; padding: 12px 20px; border: 0; border-radius: 10px;
+  background: var(--brand); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+}
+button.primary:hover { background: var(--brand-dark); }
+#search-status { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+.results { display: grid; gap: 16px; margin-top: 16px; }
+.trial-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+}
+.trial-card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+.trial-meta { color: var(--muted); margin: 4px 0; font-size: 0.95rem; }
+.trial-screen { margin: 8px 0; font-weight: 600; }
+.trial-screen[data-verdict="likely-match"] { color: var(--accent); }
+.trial-screen[data-verdict="needs-confirmation"] { color: #9a6b00; }
+.trial-screen[data-verdict="likely-mismatch"] { color: #b3261e; }
+.trial-contact { margin: 4px 0; }
+.trial-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.trial-actions a { color: var(--brand); font-weight: 700; }
+.trial-actions button {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--brand);
+  background: var(--card); color: var(--brand-dark); font-weight: 600; cursor: pointer;
+}
+.trial-actions button:hover { background: #eaf3fc; }
+.trial-draft {
+  white-space: pre-wrap; background: #f2f6fb; border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px; margin-top: 14px; font-size: 0.95rem;
+}
+.how ol { max-width: 78ch; }
+.how li { margin-bottom: 10px; }
+footer {
+  border-top: 1px solid var(--border); background: var(--card);
+  padding: 20px 24px; color: var(--muted); font-size: 0.95rem;
+}
+#agent-app {
+  --ns-primary: #0b5cad;
+  --ns-accent: #0e7c66;
+}
+:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+@media (max-width: 640px) {
+  main { padding: 16px 14px 40px; }
+  .assistant-panels { grid-template-columns: minmax(0, 1fr); }
+}
