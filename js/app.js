@@ -38,6 +38,7 @@ class TrialBridgePage {
     this.profile = { age: null, sex: "" };
     this.lastSearch = null;
     this.results = [];
+    this.verdictFilter = "";
     this.shortlist = new Map();
     this.version = 0;
   }
@@ -288,8 +289,27 @@ class TrialBridgePage {
         ? `${this.lastSearch.totalCount ?? "?"} studies match on ClinicalTrials.gov; showing ${this.lastSearch.returned}. Retrieved ${new Date(this.lastSearch.retrievedAt).toLocaleString()}. Pre-screen marks are code checks, not eligibility decisions.`
         : "No search yet. Try a condition such as “breast cancer” or “type 2 diabetes”.";
     }
+    const filterWrap = document.querySelector("#results-filter");
+    if (filterWrap) filterWrap.hidden = this.results.length === 0;
     const list = document.querySelector("#results");
-    if (list) list.replaceChildren(...this.results.map((t) => this.trialCard(t)));
+    if (list) {
+      // Deterministic order: likely matches first, then needs-confirmation,
+      // then hard-criteria mismatches; nearest site breaks ties. The marks
+      // themselves never change — only the reading order.
+      const rank = { "likely-match": 0, "needs-confirmation": 1, "likely-mismatch": 2 };
+      const visible = this.results
+        .filter((t) => !this.verdictFilter || screenTrial(t, this.profile).verdict === this.verdictFilter)
+        .sort((a, b) => {
+          const d = rank[screenTrial(a, this.profile).verdict] - rank[screenTrial(b, this.profile).verdict];
+          if (d) return d;
+          return (a.locations[0]?.distanceMiles ?? 1e9) - (b.locations[0]?.distanceMiles ?? 1e9);
+        });
+      list.replaceChildren(
+        ...(visible.length
+          ? visible.map((t) => this.trialCard(t))
+          : [Object.assign(document.createElement("p"), { textContent: "No studies with this pre-screen mark in the current results. Try “All pre-screen marks”." })]),
+      );
+    }
     const short = document.querySelector("#shortlist");
     if (short) {
       const items = [...this.shortlist.values()];
@@ -355,6 +375,18 @@ class TrialBridgePage {
       box.textContent = result.ok
         ? `Email draft (send it yourself; nothing is sent for you)\nTo: ${result.emailDraft.to || "(see official record)"}\nSubject: ${result.emailDraft.subject}\n\n${result.emailDraft.body}\n\n---\n${result.doctorChecklist.join("\n")}`
         : result.reason;
+      if (result.ok && navigator.clipboard) {
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-draft";
+        copy.textContent = "Copy draft + checklist";
+        copy.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(box.textContent.replace(/\nCopy draft \+ checklist$/, ""));
+          copy.textContent = "Copied ✓";
+          setTimeout(() => { copy.textContent = "Copy draft + checklist"; }, 2000);
+        });
+        box.append(document.createElement("br"), copy);
+      }
     });
     card.querySelector('[data-act="ics"]').addEventListener("click", () => {
       const blob = new Blob([followUpIcs(trial)], { type: "text/calendar" });
@@ -376,6 +408,23 @@ function wirePage() {
   const page = App.page;
   document.querySelectorAll("[data-persona]").forEach((button) => {
     button.addEventListener("click", () => page.setPersona(button.dataset.persona));
+  });
+  document.querySelector("#verdict-filter")?.addEventListener("change", (event) => {
+    page.verdictFilter = event.target.value;
+    page.render();
+  });
+  document.querySelectorAll("[data-example]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const ex = JSON.parse(chip.dataset.example);
+      const form = document.querySelector("#search-form");
+      if (!form) return;
+      for (const [name, value] of Object.entries(ex)) {
+        const field = form.elements.namedItem(name);
+        if (field) field.value = value;
+      }
+      form.requestSubmit();
+      document.querySelector("#results-meta")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
   const form = document.querySelector("#search-form");
   form?.addEventListener("submit", async (event) => {

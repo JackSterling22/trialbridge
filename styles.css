@@ -91,3 +91,16 @@ footer {
   main { padding: 16px 14px 40px; }
   .assistant-panels { grid-template-columns: minmax(0, 1fr); }
 }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-weight: 600; }
+.chip {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--brand);
+  background: #eaf3fc; color: var(--brand-dark); font-weight: 600; cursor: pointer; font: inherit; font-size: 0.92rem;
+}
+.chip:hover { background: var(--brand); color: #fff; }
+.results-filter label { font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+.results-filter select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: var(--card); }
+.copy-draft {
+  margin-top: 10px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--brand);
+  background: var(--card); color: var(--brand-dark); font-weight: 600; cursor: pointer; font: inherit;
+}
+.copy-draft:hover { background: #eaf3fc; }

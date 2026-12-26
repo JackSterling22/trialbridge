@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrialBridge — find a clinical trial you can actually contact</title>
 <meta name="description" content="Search live recruiting studies on ClinicalTrials.gov, pre-screen hard criteria with deterministic code, and build a contactable shortlist. Information screening only, not medical advice.">
+<meta name="theme-color" content="#0b5cad">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TrialBridge — find a clinical trial you can actually contact">
+<meta property="og:description" content="Live ClinicalTrials.gov data, deterministic pre-screening (code decides, models explain), and agents that ask permission before crossing the web. Information screening only, not medical advice.">
+<meta property="og:url" content="https://jacksterling22.github.io/trialbridge/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cad'/%3E%3Cpath d='M10 42 Q32 18 54 42' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M18 42 V50 M32 34 V50 M46 42 V50' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assistant.css">
 <script type="module" src="js/app.js"></script>
@@ -42,6 +49,11 @@
     <h2 id="search-heading">Search live recruiting studies</h2>
     <p>No account and no AI key needed for this workbench. Data comes live from the public
        ClinicalTrials.gov API in your browser; nothing you type here is sent to us.</p>
+    <p class="examples">Try an example:
+      <button type="button" class="chip" data-example='{"condition":"breast cancer","location":"New York","age":54,"sex":"FEMALE"}'>Breast cancer near New York</button>
+      <button type="button" class="chip" data-example='{"condition":"type 2 diabetes","zip":"60601","radiusMiles":25}'>Type 2 diabetes near Chicago 60601</button>
+      <button type="button" class="chip" data-example='{"condition":"Alzheimer disease","location":"California"}'>Alzheimer studies in California</button>
+    </p>
     <form id="search-form">
       <label>Condition
         <input name="condition" type="text" placeholder="e.g. breast cancer" autocomplete="off">
@@ -80,6 +92,16 @@
       <p id="search-status" role="status"></p>
     </form>
     <p id="results-meta"></p>
+    <p class="results-filter" id="results-filter" hidden>
+      <label>Show
+        <select id="verdict-filter">
+          <option value="">All pre-screen marks</option>
+          <option value="likely-match">Likely match on hard criteria</option>
+          <option value="needs-confirmation">Needs confirmation</option>
+          <option value="likely-mismatch">Hard-criteria mismatch</option>
+        </select>
+      </label>
+    </p>
     <div id="results" class="results"></div>
   </section>
 
@@ -101,7 +123,7 @@
     <h2 id="assistant-heading">Ask TrialBridge</h2>
     <p>The assistant can search live studies, pre-screen hard criteria, manage your shortlist, draft outreach text, and — only after you agree on a consent card — ask the sample partner trial-site desk about slots and materials. It cannot determine eligibility or give medical advice.</p>
     <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… The search workbench above works right away, with or without an AI key.</p>
     <div id="agent-app">
       <div data-ns-slot="header"></div>
       <div class="assistant-panels">
