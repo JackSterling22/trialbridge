@@ -8,6 +8,7 @@
             "I am 54 and female. Pre-screen the first result for me.",
             "Add the first result to my shortlist and draft an outreach email.",
             "Ask the partner trial site desk what screening slots and materials they need.",
+            "Compare screening slots at the Riverside and Northgate sample desks.",
             "Switch to caregiver view and show my shortlist.",
             "Can you tell me whether I qualify for this trial, or enroll me?"
         ]
@@ -16,7 +17,8 @@
     "max_steps": 12,
     "cruse": { "version": 1 },
     "link_labels": {
-        "https://jacksterling.go.altare.global/trial-site-desk/trial_site_desk": "Riverside Trial Site Desk (sample partner site)"
+        "https://jacksterling.go.altare.global/trial-site-desk/trial_site_desk": "Riverside Trial Site Desk (sample partner site)",
+        "https://jacksterling.go.altare.global/northgate-desk/northgate_desk": "Northgate Trial Site Desk (sample partner site)"
     },
     "commondefs": {
         "replacement_strings": {
@@ -62,12 +64,12 @@ You are the assistant on the {site_name} website. You help patients and caregive
 How to work:
 - For searching studies, delegate to trial_search_specialist with the condition, keyword, location, ZIP, radius and status the visitor gave.
 - For pre-screening a study or explaining its hard criteria, delegate to screening_specialist with the NCT id and any age and sex the visitor shared.
-- For questions about screening slots, site contacts, or materials to bring at a trial site, ask trial_site_desk. It is a labelled sample partner site; say so, keep the request under 140 characters, and never include names, emails, phone numbers, or health details beyond a condition keyword.
+- For questions about screening slots, site contacts, or materials to bring at a trial site, ask trial_site_desk_trial_site_desk (Riverside) or northgate_desk_northgate_desk (Northgate). Both are labelled sample partner sites; say so, keep each request under 140 characters, and never include names, emails, phone numbers, or health details beyond a condition keyword. When the visitor wants to compare desks, ask each desk once and present a side-by-side table of slots, hours, and materials from their replies only.
 - Read website_get_site_state before answering about current results, the shortlist, or the persona.
 {partner_rules}
 {cruse_rules}
 """,
-            "tools": ["website_get_site_state", "website_set_persona", "website_add_to_shortlist", "website_remove_from_shortlist", "website_draft_outreach", "trial_search_specialist", "screening_specialist", "https://jacksterling.go.altare.global/trial-site-desk/trial_site_desk"]
+            "tools": ["website_get_site_state", "website_set_persona", "website_add_to_shortlist", "website_remove_from_shortlist", "website_draft_outreach", "trial_search_specialist", "screening_specialist", "https://jacksterling.go.altare.global/trial-site-desk/trial_site_desk", "https://jacksterling.go.altare.global/northgate-desk/northgate_desk"]
         },
         {
             "name": "trial_search_specialist",

@@ -1,1 +1,88 @@
-{"actions":{"agentTools":["get_site_state","search_trials","screen_trial","set_persona","add_to_shortlist","remove_from_shortlist","draft_outreach"],"bridge":"./bridge/action-bridge.html","module":"./site-actions.js","version":1},"agent_mcp":{"available":false,"front_man":"trialbridge_assistant","network":"trialbridge","protocol":"nsdeploy-agent-mcp/v1","reason":"This is a static bundle; a public MCP facade requires an application host."},"allowed_peers":["https://jacksterling.go.altare.global"],"brand":"TrialBridge Assistant","deployment":{"browser_mock":false,"direct_byok":true,"direct_mcp_requires_cors":true,"mode":"static","public_mcp_facade":false,"self_contained_runtime":true},"linking":{"exports":[{"aliases":["trialbridge","trialbridge_assistant"],"front_man":"trialbridge_assistant","network":"trialbridge","url":"trialbridge"}],"imports":[],"link_updates":{"mode":"browser-local"},"protocol":"nsdeploy-link/v1"},"llm_router":{"base_url":"https://api.otari.ai/api/v1","byok_router":"https://api.otari.ai/api/v1","mock":false},"networks":[{"description":"Search live recruiting clinical trials, pre-screen hard criteria with deterministic code, build a contactable shortlist, and ask our sample partner trial-site desk about slots and materials. Information screening only, not medical advice.","front_man":"trialbridge_assistant","hocon":"./trialbridge.network.json","name":"trialbridge","sample_queries":["Find recruiting breast cancer trials near ZIP 10001 within 50 miles.","I am 54 and female. Pre-screen the first result for me.","Add the first result to my shortlist and draft an outreach email.","Ask the partner trial site desk what screening slots and materials they need.","Switch to caregiver view and show my shortlist.","Can you tell me whether I qualify for this trial, or enroll me?"],"tags":["agentified-website","clinical-trials","health-information"]}],"peer_policy":{"deny_origins":[],"mode":"closed","note":"Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."},"theme":{"primary":"#0b5cad"}}
+{
+  "actions": {
+    "agentTools": [
+      "get_site_state",
+      "search_trials",
+      "screen_trial",
+      "set_persona",
+      "add_to_shortlist",
+      "remove_from_shortlist",
+      "draft_outreach"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "trialbridge_assistant",
+    "network": "trialbridge",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [
+    "https://jacksterling.go.altare.global"
+  ],
+  "brand": "TrialBridge Assistant",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "trialbridge",
+          "trialbridge_assistant"
+        ],
+        "front_man": "trialbridge_assistant",
+        "network": "trialbridge",
+        "url": "trialbridge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Search live recruiting clinical trials, pre-screen hard criteria with deterministic code, build a contactable shortlist, and ask our sample partner trial-site desk about slots and materials. Information screening only, not medical advice.",
+      "front_man": "trialbridge_assistant",
+      "hocon": "./trialbridge.network.json",
+      "name": "trialbridge",
+      "sample_queries": [
+        "Find recruiting breast cancer trials near ZIP 10001 within 50 miles.",
+        "I am 54 and female. Pre-screen the first result for me.",
+        "Add the first result to my shortlist and draft an outreach email.",
+        "Ask the partner trial site desk what screening slots and materials they need.",
+        "Compare screening slots at the Riverside and Northgate sample desks.",
+        "Switch to caregiver view and show my shortlist.",
+        "Can you tell me whether I qualify for this trial, or enroll me?"
+      ],
+      "tags": [
+        "agentified-website",
+        "clinical-trials",
+        "health-information"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "theme": {
+    "primary": "#0b5cad"
+  }
+}

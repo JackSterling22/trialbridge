@@ -59,7 +59,7 @@ class TrialBridgePage {
         "Pre-screen age/sex hard criteria deterministically, marking the rest needs-confirmation",
         "Show sites, contacts, and the official eligibility criteria link",
         "Draft an outreach email and a doctor-discussion checklist (never sends anything)",
-        "Ask the sample partner trial-site desk about slots and materials, after consent",
+        "Ask the sample Riverside and Northgate partner desks about slots and materials, and compare them, after consent",
       ],
       cannotDo: [
         "Determine eligibility or give medical advice",
