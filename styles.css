@@ -104,3 +104,22 @@ footer {
   background: var(--card); color: var(--brand-dark); font-weight: 600; cursor: pointer; font: inherit;
 }
 .copy-draft:hover { background: #eaf3fc; }
+.hero {
+  background: linear-gradient(135deg, #eaf3fc 0%, #e6f4f1 100%);
+  border: 1px solid var(--border); border-radius: 18px; padding: 28px 28px 8px;
+}
+.trust-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+  list-style: none; padding: 0; margin: 20px 0;
+}
+.trust-strip li {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.trust-strip strong { color: var(--brand-dark); }
+.trust-strip span { color: var(--muted); font-size: 0.92rem; }
+.how ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; list-style: none; padding: 0; max-width: none; }
+.how li {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 0;
+}
+@media (max-width: 640px) { .hero { padding: 20px 16px 4px; } }
