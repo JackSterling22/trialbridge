@@ -11,11 +11,19 @@ import {
   DISCLAIMER,
 } from "./clinicaltrials-adapter.js";
 
-export const PARTNER = {
-  label: "Riverside Trial Site Desk (sample partner site)",
-  pageUrl: "https://jacksterling.go.altare.global/trial-site-desk/",
-  networkUrl: "https://jacksterling.go.altare.global/trial-site-desk/trial_site_desk",
-};
+export const PARTNERS = [
+  {
+    label: "Riverside Trial Site Desk (sample partner site)",
+    pageUrl: "https://jacksterling.go.altare.global/trial-site-desk/",
+    networkUrl: "https://jacksterling.go.altare.global/trial-site-desk/trial_site_desk",
+  },
+  {
+    label: "Northgate Trial Site Desk (sample partner site)",
+    pageUrl: "https://jacksterling.go.altare.global/northgate-desk/",
+    networkUrl: "https://jacksterling.go.altare.global/northgate-desk/northgate_desk",
+  },
+];
+export const PARTNER = PARTNERS[0];
 
 const PERSONA_COPY = {
   patient: {
@@ -54,6 +62,7 @@ class TrialBridgePage {
       results: this.results.map((t) => this.summarize(t)),
       shortlist: [...this.shortlist.values()].map((t) => this.summarize(t)),
       partnerSite: { ...PARTNER },
+      partnerSites: PARTNERS.map((p) => ({ ...p })),
       canDo: [
         "Search live recruiting studies by condition, keyword, location, and radius",
         "Pre-screen age/sex hard criteria deterministically, marking the rest needs-confirmation",
