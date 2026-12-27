@@ -123,3 +123,23 @@ footer {
   background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 0;
 }
 @media (max-width: 640px) { .hero { padding: 20px 16px 4px; } }
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.7rem; line-height: 1.2; }
+  .trust-strip { grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .trust-strip li { padding: 8px 10px; }
+  .trust-strip span { font-size: 0.82rem; }
+  .persona-switch { margin: 10px 0; }
+}
+@media (max-width: 640px) {
+  .trust-strip span { display: none; }
+  .hero .lede, .hero p { font-size: 0.98rem; }
+}
+@media (max-width: 640px) {
+  .site-header nav a:last-child { display: none; }
+  .hero { padding: 14px 14px 2px; }
+  section { margin: 18px 0; }
+}
+@media (max-width: 640px) {
+  .disclaimer { font-size: 0.88rem; padding: 8px 10px; }
+  #search > p:first-of-type { display: none; }
+}
